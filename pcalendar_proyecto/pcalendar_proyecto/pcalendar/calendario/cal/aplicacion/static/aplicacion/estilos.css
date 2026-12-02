@@ -1,0 +1,213 @@
+/* ===== Estilos del gestor de tareas ===== */
+
+/* Colores principales (cámbialos aquí y se cambian en toda la web) */
+:root {
+    --principal: #35335e;
+    --peligro: #dc2626;
+}
+
+/* Hace que el padding no agrande las cajas (así los campos no se salen) */
+* {
+    box-sizing: border-box;
+}
+
+/* TODA LA PÁGINA: fondo, letra y colores base */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f3f4f6;
+    color: #1f2937;
+}
+
+/* CABECERA: la barra de arriba con el título y el menú (base.html) */
+header {
+    background: var(--principal);
+    color: #fff;
+    padding: 14px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 21px;
+}
+
+/* MENÚ: "Hola, usuario" y cerrar sesión, o iniciar sesión y registrarse */
+nav {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+nav p,
+nav form {
+    margin: 0;
+}
+
+nav a {
+    color: #fff;
+    text-decoration: none;
+}
+
+/* Botón de "Cerrar sesión": transparente con borde blanco */
+header button {
+    background: transparent;
+    border: 1px solid #fff;
+    padding: 6px 12px;
+    font-size: 14px;
+}
+
+/* CONTENIDO: la zona central donde sale cada página */
+main {
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 0 16px;
+}
+
+main h1 {
+    margin: 0 0 16px;
+    font-size: 29px;
+}
+
+/* Enlaces sueltos: Volver, Cancelar, Ya tengo cuenta... */
+main > a {
+    color: var(--principal);
+    text-decoration: none;
+}
+
+/* BOTONES: los de los formularios y el enlace "Nueva tarea" */
+button,
+main > h1 + a {
+    display: inline-block;
+    background: var(--principal);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 18px;
+    font-size: 16px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+button:hover,
+main > h1 + a:hover {
+    opacity: 0.85;
+}
+
+main > h1 + a {
+    margin-bottom: 20px;
+}
+
+/* Botón "Sí, eliminar" (borrar tarea) en rojo */
+main > p + form button {
+    background: var(--peligro);
+}
+
+/* TARJETAS: cada tarea de la lista (inicio.html) */
+.tarea {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.tarea h2 {
+    margin: 0 0 12px;
+    font-size: 20px;
+    color: var(--principal);
+}
+
+/* Tabla con descripción, fecha, usuario y estado */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    text-align: left;
+    padding: 8px 4px;
+    border-bottom: 1px solid #eee;
+}
+
+th {
+    width: 140px;
+    color: #666;
+}
+
+/* Enlaces de "Editar" y "Borrar" de cada tarea */
+.botones {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.botones a {
+    padding: 6px 16px;
+    border: 1px solid var(--principal);
+    border-radius: 8px;
+    color: var(--principal);
+    text-decoration: none;
+}
+
+.botones a:hover {
+    background: #eee;
+}
+
+/* "Borrar" (el último enlace) en rojo */
+.botones a:last-child {
+    border-color: var(--peligro);
+    color: var(--peligro);
+}
+
+/* FORMULARIOS: login, registro, añadir y editar tarea */
+main > form {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    padding: 24px;
+    max-width: 480px;
+    margin-bottom: 16px;
+}
+
+form p {
+    margin: 0 0 16px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+    font-family: inherit;
+}
+
+/* Textos de ayuda y errores que saca Django solo */
+.helptext {
+    display: block;
+    font-size: 14px;
+    color: #666;
+}
+
+.helptext ul {
+    padding-left: 18px;
+}
+
+.errorlist {
+    list-style: none;
+    margin: 0 0 8px;
+    padding: 0;
+    color: var(--peligro);
+}

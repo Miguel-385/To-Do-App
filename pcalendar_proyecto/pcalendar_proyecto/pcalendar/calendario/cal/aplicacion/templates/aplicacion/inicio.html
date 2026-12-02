@@ -1,0 +1,45 @@
+{% extends 'aplicacion/base.html' %}
+
+{% block content %}
+
+<h1>Lista de Tareas</h1>
+
+<a href="{% url 'add_tarea' %}">Nueva tarea</a>
+
+{% for tarea in tareas %}
+
+<div class="tarea">
+    <h2>{{ tarea.titulo }}</h2>
+
+    <table>
+        <tr>
+            <th>Descripción</th>
+            <td>{{ tarea.descripcion }}</td>
+        </tr>
+        <tr>
+            <th>Fecha límite</th>
+            <td>{{ tarea.fecha_limite|date:"d/m/Y" }}</td>
+        </tr>
+        <tr>
+            <th>Usuario</th>
+            <td>{{ tarea.nombre }}</td>
+        </tr>
+        <tr>
+            <th>Estado</th>
+            <td>{{ tarea.estado_nombre }}</td>
+        </tr>
+    </table>
+
+    <div class="botones">
+        <a href="{% url 'editar_tarea' tarea.id %}">Editar</a>
+        <a href="{% url 'borrar_tarea' tarea.id %}">Borrar</a>
+    </div>
+</div>
+
+{% empty %}
+
+<p>Todavía no hay tareas.</p>
+
+{% endfor %}
+
+{% endblock %}
